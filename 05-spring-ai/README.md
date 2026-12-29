@@ -1,3 +1,28 @@
+## 🚀 Entrega do Desafio — Bootcamp Itaú Java com IA (DIO)
+
+### O que o projeto faz
+API REST inteligente construída com **Spring Boot** e **Spring AI** que recebe comandos de voz relacionados a finanças pessoais, transcreve o áudio para texto (*Speech-to-Text*), interpreta a intenção via LLM com **ChatClient**, executa funções reais da aplicação via **Tool Calling** (criar/consultar transações financeiras), persiste os dados e retorna a resposta (texto/áudio *Text-to-Speech*).
+
+### Tecnologias Utilizadas
+- Java 17+ & Spring Boot
+- Spring AI (`ChatClient`, *Tool Calling*, *Speech-to-Text* e *Text-to-Speech*)
+- Spring Web (API REST) & Spring Data (Persistência)
+
+### Melhoria Implementada (Foco em AppSec & Segurança de APIs com IA)
+- Criação da documentação de hardening e segurança [`SECURITY.md`](./SECURITY.md) baseada no **OWASP API & LLM Top 10**, cobrindo gestão segura de API Keys, validação de uploads de áudio, validação de regras de negócio antes da persistência via *Tool Calling*, mitigação de *Prompt Injection* e auditoria de logs.
+
+### Como Executar e Testar o Fluxo Principal
+1. Configure a variável de ambiente com sua chave de API do provedor de IA (`SPRING_AI_OPENAI_API_KEY`).
+2. Execute a aplicação Spring Boot (`./mvnw spring-boot:run` ou `./gradlew bootRun`).
+3. Envie uma requisição `POST` com um arquivo de áudio (ex.: *"Registre uma despesa de 50 reais em alimentação"*) para o endpoint da API e verifique a transcrição, a execução da ferramenta de transação e o retorno gerado.
+
+### O que Aprendi
+- Como integrar LLMs a APIs Java reais usando **Spring AI** e **Tool Calling** mantendo separação de responsabilidades.
+- Os riscos de segurança específicos de APIs que combinam entrada de voz, IA generativa e execução de funções reais (*Prompt Injection*, validação de entrada e gestão de segredos).
+
+
+
+
 # DIO Spring Boot - Final Project 05: Spring AI (budgeting)
 
 ## Introduction
